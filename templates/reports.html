@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <h1>{{ title }}</h1>
+    <div class="mb-3">
+        <a href="{{ url_for('report_issued', format='pdf') }}" class="btn btn-danger"><i class="fas fa-file-pdf"></i> PDF</a>
+        <a href="{{ url_for('report_issued', format='csv') }}" class="btn btn-success"><i class="fas fa-file-csv"></i> CSV</a>
+    </div>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>User Name</th>
+                <th>Book Title</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trans in transactions %}
+            <tr>
+                <td>{{ trans.user.custom_id }}</td>
+                <td>{{ trans.user.name }}</td>
+                <td>{{ trans.book.title }}</td>
+                <td>{{ trans.issue_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ trans.due_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ trans.status.upper() }}</td>
+                <td>${{ "%.2f"|format(trans.fine_amount or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

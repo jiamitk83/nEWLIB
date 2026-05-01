@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}School Library ERP{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar bg-dark text-white p-3 vh-100">
+            <h4 class="text-center mb-4">Library ERP</h4>
+            <nav class="nav flex-column">
+                <a class="nav-link text-white" href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a class="nav-link text-white" href="{{ url_for('users') }}"><i class="fas fa-users"></i> Users</a>
+                <a class="nav-link text-white" href="{{ url_for('add_user') }}"><i class="fas fa-user-plus"></i> Add User</a>
+                <a class="nav-link text-white" href="{{ url_for('books') }}"><i class="fas fa-book"></i> Books</a>
+                <a class="nav-link text-white" href="{{ url_for('add_book') }}"><i class="fas fa-book-plus"></i> Add Book</a>
+<a class="nav-link text-white" href="{{ url_for('issue_book') }}"><i class="fas fa-hand-paper"></i> Issue Book</a>
+                <a class="nav-link text-white" href="{{ url_for('issued') }}"><i class="fas fa-list"></i> Issued Books</a>
+<a class="nav-link text-white" href="{{ url_for('report_issued') }}"><i class="fas fa-file-pdf"></i> Reports</a>
+            </nav>
+        </div>
+        
+        <!-- Main content -->
+        <div class="flex-grow-1 p-4">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">{{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

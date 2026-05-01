@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Issued Books{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <h1>Issued Books</h1>
+<a href="{{ url_for('issue_book') }}" class="btn btn-primary mb-3">New Issue</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trans in transactions %}
+            <tr class="{% if trans.is_overdue %}table-danger{% endif %}">
+                <td>{{ trans.id }}</td>
+                <td>{{ trans.user.custom_id }} - {{ trans.user.name }}</td>
+                <td>{{ trans.book.title }}</td>
+                <td>{{ trans.issue_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ trans.due_date.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <span class="badge bg-{{ 'danger' if trans.is_overdue else 'warning' if trans.status == 'issued' else 'success' }}">
+                        {{ trans.status.upper() }}{% if trans.is_overdue %} Overdue{% endif %}
+                    </span>
+                </td>
+                <td>${{ trans.fine_amount or 0 }}</td>
+                {% if trans.status == 'issued' %}
+                <td>
+                    <form method="POST" action="{{ url_for('return_book', trans_id=trans.id) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Return book? Fine may apply.')">Return</button>
+                    </form>
+                </td>
+                {% else %}
+                <td>-</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

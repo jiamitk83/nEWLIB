@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <h1>Users</h1>
+    <a href="{{ url_for('add_user') }}" class="btn btn-primary mb-3">Add User</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Class/Dept</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.custom_id }}</td>
+                <td>{{ user.name }}</td>
+                <td><span class="badge bg-{{ 'primary' if user.role == 'student' else 'info' }}">{{ user.role.title() }}</span></td>
+                <td>{{ user.class_name or user.department or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('delete_user', user_id=user.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

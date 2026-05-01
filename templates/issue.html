@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Issue Book{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h1>Issue Book</h1>
+    <form method="POST">
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Select User</h5>
+                <select name="user_id" class="form-select mb-3" required>
+                    <option value="">Choose User...</option>
+                    {% for user in users %}
+                    <option value="{{ user.id }}">{{ user.custom_id }} - {{ user.name }} ({{ user.role.title() }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <h5>Select Book</h5>
+                <select name="book_id" class="form-select mb-3" required>
+                    <option value="">Choose Book...</option>
+                    {% for book in books %}
+                    <option value="{{ book.id }}">{{ book.title }} by {{ book.author }} (Avail: {{ book.available_qty }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success btn-lg">Issue Book</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
+

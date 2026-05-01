@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Dashboard</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5><i class="fas fa-users"></i> Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5><i class="fas fa-book"></i> Total Books</h5>
+                    <h2>{{ total_books }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5><i class="fas fa-hand-paper"></i> Issued</h5>
+                    <h2>{{ total_issued }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Overdue</h5>
+                    <h2>{{ overdue }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5>Recent Users</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Role</th></tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr><td>{{ user.custom_id }}</td><td>{{ user.name }}</td><td>{{ user.role.title() }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h5>Recent Transactions</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>User</th><th>Book</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for trans in transactions %}
+                    <tr>
+                        <td>{{ trans.user.custom_id }}</td>
+                        <td>{{ trans.book.title[:30] }}...</td>
+                        <td>
+                            <span class="badge bg-{% if trans.is_overdue %}danger{% elif trans.status == 'issued' %}warning{% else %}success{% endif %}">
+                                {{ trans.status.title() }}{% if trans.is_overdue %} (Overdue){% endif %}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
